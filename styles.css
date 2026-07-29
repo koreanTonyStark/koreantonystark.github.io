@@ -47,6 +47,18 @@ h2 { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
 .content-section { border-top: 1px solid var(--line); padding: 5rem 0; }
 .content-section p:not(.eyebrow) { color: var(--muted); max-width: 38rem; }
 .game-placeholder { background: linear-gradient(135deg, transparent, rgba(239, 62, 54, .08)); }
+.game-shell { background: rgba(17, 25, 35, .85); border: 1px solid var(--line); margin-top: 2rem; max-width: 27rem; padding: 1rem; }
+.game-status { color: var(--muted); display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; justify-content: space-between; margin-bottom: 1rem; }
+.game-status strong { color: var(--amber); }
+#game-message { flex-basis: 100%; color: var(--text); }
+#snake-canvas { background: #05080c; border: 1px solid rgba(255, 179, 71, .5); display: block; height: auto; image-rendering: pixelated; max-width: 100%; width: 320px; }
+.game-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.game-actions button { background: var(--red); border: 0; color: var(--text); cursor: pointer; padding: .65rem .9rem; }
+.game-actions button:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.touch-controls { display: grid; gap: .45rem; grid-template-columns: repeat(3, 3rem); justify-content: center; margin-top: 1rem; }
+.touch-controls button { background: var(--panel); border: 1px solid var(--line); color: var(--amber); cursor: pointer; font-size: 1rem; min-height: 3rem; }
+.touch-controls button:first-child { grid-column: 2; }
+.touch-controls button:focus-visible, .touch-controls button:active { outline: 2px solid var(--amber); outline-offset: 2px; }
 .site-footer { color: var(--muted); padding: 2rem clamp(1rem, 5vw, 5rem); }
 
 @media (max-width: 640px) {
@@ -57,3 +69,13 @@ h2 { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
 }
 
 @media (min-width: 641px) { .menu-toggle { display: none; } }
+
+@media (min-width: 768px) {
+  .hero { padding-right: 8vw; }
+  .content-section { padding-left: 1rem; padding-right: 1rem; }
+}
+
+@media (min-width: 1440px) {
+  main { max-width: 1200px; }
+  .hero { padding-top: 14rem; }
+}
