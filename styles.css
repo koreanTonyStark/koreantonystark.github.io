@@ -1,19 +1,20 @@
 :root {
   color-scheme: dark;
-  --bg: #090d13;
-  --panel: #111923;
-  --text: #f3f7fb;
-  --muted: #9baaba;
-  --red: #ef3e36;
-  --amber: #ffb347;
-  --line: rgba(255, 179, 71, .25);
+  --bg: #090708;
+  --panel: #1b1b22;
+  --metal: #2c2f36;
+  --text: #f5f2eb;
+  --muted: #b6b2ad;
+  --red: #b3121b;
+  --amber: #ffc857;
+  --line: rgba(255, 200, 87, .3);
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: radial-gradient(circle at 80% 0%, #26313d 0, var(--bg) 38rem);
+  background: radial-gradient(circle at 80% 0%, #4a141c 0, var(--bg) 38rem);
   color: var(--text);
   font-family: "Segoe UI", system-ui, sans-serif;
   line-height: 1.6;
@@ -27,7 +28,7 @@ a { color: inherit; }
   padding: 1rem clamp(1rem, 5vw, 5rem);
   position: sticky;
   top: 0;
-  background: rgba(9, 13, 19, .9);
+  background: rgba(9, 7, 8, .92);
   backdrop-filter: blur(12px);
   z-index: 2;
 }
@@ -36,9 +37,12 @@ a { color: inherit; }
 .primary-nav { display: flex; gap: 1.5rem; }
 .primary-nav a { text-decoration: none; }
 .primary-nav a:hover, .primary-nav a:focus-visible { color: var(--amber); }
+.primary-nav a:focus-visible, .button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .menu-toggle { display: none; }
 main { margin: 0 auto; max-width: 1100px; padding: 0 1.25rem; }
-.hero { min-height: 70vh; padding: clamp(6rem, 18vw, 12rem) 0 5rem; }
+.hero { align-items: center; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(12rem, 20rem); min-height: 70vh; padding: clamp(6rem, 18vw, 12rem) 0 5rem; }
+.hero-visual { margin: 0; max-width: 20rem; }
+.hero-visual img { display: block; filter: drop-shadow(0 0 1.5rem rgba(78, 196, 255, .55)); height: auto; max-width: 100%; width: 100%; }
 .eyebrow { font-size: .75rem; letter-spacing: .2em; }
 h1 { font-size: clamp(3.5rem, 13vw, 9rem); line-height: .95; margin: 1rem 0; }
 h2 { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
@@ -47,7 +51,7 @@ h2 { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
 .content-section { border-top: 1px solid var(--line); padding: 5rem 0; }
 .content-section p:not(.eyebrow) { color: var(--muted); max-width: 38rem; }
 .game-placeholder { background: linear-gradient(135deg, transparent, rgba(239, 62, 54, .08)); }
-.game-shell { background: rgba(17, 25, 35, .85); border: 1px solid var(--line); margin-top: 2rem; max-width: 27rem; padding: 1rem; }
+.game-shell { background: var(--metal); border: 1px solid var(--line); margin-top: 2rem; max-width: 27rem; padding: 1rem; }
 .game-status { color: var(--muted); display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; justify-content: space-between; margin-bottom: 1rem; }
 .game-status strong { color: var(--amber); }
 #game-message { flex-basis: 100%; color: var(--text); }
@@ -56,12 +60,14 @@ h2 { font-size: clamp(1.7rem, 4vw, 3rem); line-height: 1.1; }
 .game-actions button { background: var(--red); border: 0; color: var(--text); cursor: pointer; padding: .65rem .9rem; }
 .game-actions button:focus-visible, .menu-toggle:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 .touch-controls { display: grid; gap: .45rem; grid-template-columns: repeat(3, 3rem); justify-content: center; margin-top: 1rem; }
-.touch-controls button { background: var(--panel); border: 1px solid var(--line); color: var(--amber); cursor: pointer; font-size: 1rem; min-height: 3rem; }
+.touch-controls button { background: var(--metal); border: 1px solid var(--line); color: var(--amber); cursor: pointer; font-size: 1rem; min-height: 3rem; }
 .touch-controls button:first-child { grid-column: 2; }
 .touch-controls button:focus-visible, .touch-controls button:active { outline: 2px solid var(--amber); outline-offset: 2px; }
 .site-footer { color: var(--muted); padding: 2rem clamp(1rem, 5vw, 5rem); }
 
 @media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-visual { margin: 0 auto; max-width: 14rem; order: -1; }
   .menu-toggle { background: none; border: 1px solid var(--line); color: var(--text); display: block; padding: .45rem .7rem; }
   .primary-nav { display: none; flex-direction: column; gap: .75rem; padding-top: 1rem; width: 100%; }
   .primary-nav.is-open { display: flex; }

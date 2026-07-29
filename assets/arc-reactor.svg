@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">Arc reactor inspired emblem</title>
+  <desc id="desc">A metallic circular core surrounded by blue energy rings and amber accents.</desc>
+  <defs>
+    <radialGradient id="core" cx="50%" cy="45%" r="60%">
+      <stop offset="0" stop-color="#f5f2eb"/>
+      <stop offset=".28" stop-color="#8ee7ff"/>
+      <stop offset=".55" stop-color="#247da5"/>
+      <stop offset="1" stop-color="#11151c"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#555c66"/>
+      <stop offset=".5" stop-color="#171a21"/>
+      <stop offset="1" stop-color="#8a929b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="160" r="142" fill="#090708" stroke="#ffc857" stroke-width="3"/>
+  <circle cx="160" cy="160" r="126" fill="none" stroke="#b3121b" stroke-width="16"/>
+  <circle cx="160" cy="160" r="105" fill="none" stroke="#4ec4ff" stroke-width="8" stroke-dasharray="18 10"/>
+  <path d="M160 42 278 228 160 278 42 228Z" fill="none" stroke="url(#metal)" stroke-width="15"/>
+  <circle cx="160" cy="160" r="67" fill="url(#core)" stroke="#ffc857" stroke-width="6"/>
+  <path d="m160 102 40 35-15 55h-50l-15-55z" fill="#b9f2ff" opacity=".85"/>
+  <circle cx="160" cy="160" r="29" fill="#e9fbff" stroke="#4ec4ff" stroke-width="5"/>
+</svg>
